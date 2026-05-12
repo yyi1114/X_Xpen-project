@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>作品集</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ｘ＿Ｘ — Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #fafaf8;
+      --off: #f2f0eb;
+      --ink: #111110;
+      --mid: #888884;
+      --light: #dddbd5;
+      --serif: 'DM Sans', sans-serif, Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+     /* ── Cursor (desktop only) ── */
+    .cur { position: fixed; pointer-events: none; z-index: 9999; mix-blend-mode: difference; }
+    #cur-dot  { width: 8px; height: 8px; background: var(--ink); border-radius: 50%; transform: translate(-50%,-50%); }
+    #cur-ring { width: 40px; height: 40px; border: 1px solid var(--ink); border-radius: 50%; transform: translate(-50%,-50%); transition: width .35s, height .35s; }
+    body.hovering #cur-ring { width: 64px; height: 64px; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; inset: 0 0 auto;
+      z-index: 400;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 2rem 3.5rem;
+      background: rgba(250,250,248,0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--light);
+    }
+    .logo { font-family: var(--serif); font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+    .logo em { font-style: italic; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.78rem; font-weight: 400; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--mid); text-decoration: none;
+      transition: color .2s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: -3px; right: 0;
+      height: 1px; background: var(--ink);
+      transform: scaleX(0); transform-origin: left; transition: transform .25s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+ 
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 0;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 8rem 4rem 5rem 3.5rem;
+      border-right: 1px solid var(--light);
+      position: relative;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 2rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--mid); }
+    .hero-h1 {
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 5.5vw, 6rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 2.5rem;
+    }
+    .hero-h1 em { font-style: italic; color: var(--mid); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none;
+      border: 1px solid var(--ink); padding: 0.85rem 1.8rem;
+      transition: background .2s, color .2s;
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--white); }
+    .btn-outline svg { width: 12px; height: 12px; }
+    .scroll-label {
+      font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid);
+      writing-mode: vertical-rl;
+      position: absolute; right: -1rem; bottom: 5rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .scroll-label::after { content: ''; width: 1px; height: 50px; background: var(--light); }
+
+    .hero-right {
+      background: var(--off);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 8rem 3.5rem 5rem;
+      position: relative;
+    }
+    .hero-right-top {
+      font-family: var(--serif);
+      font-size: clamp(6rem, 12vw, 14rem);
+      font-weight: 400;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: var(--light);
+      user-select: none;
+      transition: color .4s;
+    }
+    .hero-right:hover .hero-right-top { color: #c8c5be; }
+    .hero-desc {
+      font-size: 0.9rem; line-height: 1.85; color: var(--mid);
+      max-width: 320px;
+      border-left: 1px solid var(--light);
+      padding-left: 1.5rem;
+      margin-top: auto;
+    }
+    .hero-desc strong { color: var(--ink); font-weight: 400; }
+
+    /* ── TICKER ── */
+    .ticker {
+      border-top: 1px solid var(--light);
+      border-bottom: 1px solid var(--light);
+      overflow: hidden;
+      padding: 0.85rem 0;
+      background: var(--white);
+    }
+    .ticker-inner {
+      display: flex; gap: 3rem;
+      animation: tick 18s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-item {
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--mid); flex-shrink: 0;
+      display: flex; align-items: center; gap: 1.5rem;
+    }
+    .ticker-item::after { content: '·'; color: var(--light); }
+    @keyframes tick { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--light);
+    }
+    .about-left {
+      padding: 6rem 4rem 6rem 3.5rem;
+      border-right: 1px solid var(--light);
+    }
+    .about-right { padding: 6rem 3.5rem 6rem 4rem; background: var(--off); }
+    
+    .section-num {
+      font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: 1px solid var(--light); margin-bottom: 4rem;
+    }
+    .section-heading {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 3.5vw, 3.4rem);
+      font-weight: 400; line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 2.5rem;
+    }
+    .section-heading em { font-style: italic; }
+    .about-body { font-size: 0.9rem; line-height: 1.9; color: var(--mid); text-align: justify;          /* 左右對齊 */
+  word-break: break-all; }
+    .about-body p + p { margin-top: 1.2rem; }
+    .about-body strong { color: var(--ink); font-weight: 400; }
+
+    .capability-list { list-style: none; margin-top: 1rem; }
+    .capability-list li {
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--light);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.88rem;
+      transition: padding-left .25s;
+    }
+    .capability-list li:hover { padding-left: 0.5rem; }
+    .capability-list li:first-child { border-top: 1px solid var(--light); }
+    .cap-name { font-weight: 400; letter-spacing: 0.02em; }
+    .cap-tag {
+      font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--mid); border: 1px solid var(--light);
+      padding: 0.2rem 0.6rem;
+    }
+
+    /* ── WORK ── */
+    #work { border-top: 1px solid var(--light); }
+    .work-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      padding: 5rem 3.5rem 3rem;
+      border-bottom: 1px solid var(--light);
+    }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    /* Card A — wide */
+    .card-a {
+      grid-column: 1 / 8;
+      border-right: 1px solid var(--light);
+      border-bottom: 1px solid var(--light);
+    }
+    /* Card B — narrow */
+    .card-b { grid-column: 8 / 13; border-bottom: 1px solid var(--light); }
+    /* Card C */
+    .card-c { grid-column: 1 / 5; border-right: 1px solid var(--light); }
+    /* Card D */
+    .card-d { grid-column: 5 / 9; border-right: 1px solid var(--light); }
+    /* Card E */
+    .card-e { grid-column: 9 / 13; }
+
+    .work-card {
+      display: flex; flex-direction: column;
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--ink);
+      transition: background .3s;
+    }
+    .work-card:hover { background: var(--off); }
+    .work-card-thumb {
+      width: 100%; aspect-ratio: 16/9;
+      background: var(--light);
+      margin-bottom: 2rem;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-a .work-card-thumb { aspect-ratio: 16/7; }
+   .card-b .work-card-thumb { aspect-ratio: 4/3; }
+    .work-card-thumb img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .5s cubic-bezier(.4,0,.2,1);
+      display: block;
+    }
+    .work-card:hover .work-card-thumb img { transform: scale(1.04); }
+    .thumb-placeholder {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-size: clamp(2rem, 4vw, 5rem);
+      color: #ccc; user-select: none;
+      transition: color .3s;
+    }
+    .work-card:hover .thumb-inner { transform: scale(1.04); color: #aaa; }
+    /* unique bg colours per card */
+    .card-a .work-card-thumb { background: #e8e5de; }
+    .card-b .work-card-thumb { background: #e2e0da; aspect-ratio: 4/3; }
+    .card-c .work-card-thumb { background: #dddbd5; }
+    .card-d .work-card-thumb { background: #e5e3dc; }
+    .card-e .work-card-thumb { background: #ece9e2; }
+
+    .work-meta { display: flex; justify-content: space-between; align-items: flex-end; }
+    .work-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; margin-bottom: 0.4rem; }
+    .card-a .work-title { font-size: 1.7rem; }
+    .work-cat {
+      font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid);
+    }
+    .work-arrow {
+      width: 36px; height: 36px; border: 1px solid var(--light);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-left: 1rem;
+      transition: background .2s, border-color .2s;
+    }
+    .work-card:hover .work-arrow { background: var(--ink); border-color: var(--ink); }
+    .work-card:hover .work-arrow svg { color: var(--white); }
+    .work-arrow svg { width: 14px; height: 14px; transition: color .2s; }
+    .work-year { font-size: 0.7rem; color: var(--light); letter-spacing: 0.1em; margin-top: 0.3rem; }
+
+    /* ── CONTACT ── */
+    #contact { border-top: 1px solid var(--light); display: grid; grid-template-columns: 1fr 1fr; }
+    .contact-left {
+      padding: 6rem 4rem 6rem 3.5rem;
+      border-right: 1px solid var(--light);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .contact-photo {
+      width: 140px; height: 140px; border-radius: 50%; object-fit: cover;
+      filter: grayscale(100%); margin-bottom: 2.5rem;
+      border: 1px solid var(--light);
+      /* 沒有圖片時顯示佔位 */
+      background: var(--off);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; color: var(--mid); letter-spacing: 0.1em;
+    }
+    .contact-photo-wrap { position: relative; width: 140px; margin-bottom: 2.5rem; }
+    .contact-photo-placeholder {
+      width: 140px; height: 140px; border-radius: 50%;
+      background: var(--off); border: 1px solid var(--light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.68rem; color: var(--mid); letter-spacing: 0.08em; text-align: center;
+    }
+    .contact-headline {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 4vw, 4.5rem);
+      font-weight: 400; line-height: 1.1; letter-spacing: -0.025em;
+    }
+    .contact-headline em { font-style: italic; }
+    .contact-sub { font-size: 0.85rem; color: var(--mid); line-height: 1.8; max-width: 380px; margin-top: 2rem; }
+    .email-link {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-family: var(--serif); font-size: 1.1rem;
+      color: var(--ink); text-decoration: none;
+      border-bottom: 1px solid var(--ink); padding-bottom: 0.2rem;
+      margin-top: 3rem; transition: gap .2s;
+    }
+    .email-link:hover { gap: 1.2rem; }
+    .email-link svg { width: 16px; height: 16px; }
+    .contact-right {
+      padding: 6rem 3.5rem 6rem 4rem;
+      background: var(--off); display: flex; flex-direction: column;
+    }
+    .social-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 0; border-bottom: 1px solid var(--light);
+      text-decoration: none; color: var(--ink); transition: padding-right .2s;
+    }
+    .social-row:first-of-type { border-top: 1px solid var(--light); margin-top: 2rem; }
+    .social-row:hover { padding-right: 0.5rem; }
+    .social-name { font-size: 0.88rem; }
+    .social-handle { font-size: 0.75rem; color: var(--mid); letter-spacing: 0.06em; }
+    .social-arr { font-size: 0.9rem; color: var(--light); transition: color .2s; }
+    .social-row:hover .social-arr { color: var(--ink); }
+
+   /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--light); padding: 1.8rem 3.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    footer p { font-size: 0.72rem; color: var(--mid); letter-spacing: 0.08em; }
+ 
+    /* ── Reveal ── */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .75s, transform .75s; }
+    .reveal.in { opacity: 1; transform: none; }
+ 
+    /* ════════════════════════════
+       MODAL
+    ════════════════════════════ */
+    #modal-overlay {
+      position: fixed; inset: 0; z-index: 800;
+      background: rgba(17,17,16,0.96);
+      display: flex; align-items: stretch;
+      opacity: 0; pointer-events: none;
+      transition: opacity .4s;
+    }
+    #modal-overlay.open { opacity: 1; pointer-events: all; }
+ 
+    .modal-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      width: 100%; overflow: hidden;
+    }
+ 
+    /* LEFT: image gallery */
+    .modal-gallery {
+      position: relative;
+  background: #0a0a09;
+  display: flex;
+  flex-direction: column;
+  /* 刪除或不加任何 max-height 限制 */
+}
+    .modal-img-wrap {
+      flex: 1;
+  overflow: hidden;
+  position: relative;
+  /* 加這行讓圖片撐滿整個左側 */
+  height: 100%;
+}
+    .modal-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: opacity .4s;
+    }
+    .modal-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-size: 6rem; color: #2a2a28;
+    }
+    .modal-img-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 2rem; border-top: 1px solid #2a2a28;
+    }
+    .img-nav-btn {
+      position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(0,0,0,0.35);
+  border: none;
+}
+    #img-prev { left: 1rem; }
+#img-next { right: 1rem; }
+ 
+    /* RIGHT: info */
+    .modal-info {
+      background: var(--white); overflow-y: auto;
+      display: flex; flex-direction: column;
+      padding: 4rem 3.5rem 3rem;
+    }
+    .modal-close {
+      align-self: flex-end; background: none; border: 1px solid var(--light);
+      width: 36px; height: 36px; cursor: none;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s; flex-shrink: 0;
+      margin-bottom: 3rem;
+    }
+    .modal-close:hover { background: var(--ink); }
+    .modal-close:hover svg { color: var(--white); }
+    .modal-close svg { width: 14px; height: 14px; color: var(--ink); transition: color .2s; }
+    .modal-cat { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); margin-bottom: 1rem; }
+    .modal-title { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 2rem; }
+    .modal-divider { width: 40px; height: 1px; background: var(--light); margin-bottom: 2rem; }
+    .modal-desc { font-size: 0.88rem; line-height: 1.9; color: var(--mid); flex: 1; }
+    .modal-desc p + p { margin-top: 1.2rem; }
+    .modal-desc strong { color: var(--ink); font-weight: 400; }
+    .modal-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2.5rem; }
+    .modal-tag {
+      font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--mid); border: 1px solid var(--light); padding: 0.3rem 0.75rem;
+    }
+    .modal-meta { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--light); }
+    .modal-meta-row { display: flex; justify-content: space-between; padding: 0.6rem 0; font-size: 0.8rem; }
+    .modal-meta-label { color: var(--mid); letter-spacing: 0.06em; }
+    .modal-meta-val { color: var(--ink); }
+
+    /* ── Mobile ── */
+    @media (max-width: 768px) {
+      .cur { display: none; }
+      body { cursor: auto; }
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+ 
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { display: none; }
+      .hero-left {
+        padding: 6rem 1.5rem 4rem;
+        justify-content: center;
+        min-height: 100vh;
+      }
+      .scroll-label { display: none; }
+ 
+      #about { grid-template-columns: 1fr; }
+      .about-left {
+        border-right: none; border-bottom: 1px solid var(--light);
+        padding: 4rem 1.5rem;
+        min-height: 100vh;
+        display: flex; flex-direction: column; justify-content: center;
+      }
+      .about-right {
+        padding: 4rem 1.5rem;
+        min-height: 100vh;
+        display: flex; flex-direction: column; justify-content: center;
+      }
+ 
+      .work-header { padding: 3rem 1.5rem 2rem; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .work-grid { grid-template-columns: 1fr; }
+      .card-a, .card-b, .card-c, .card-d, .card-e {
+        grid-column: 1 / -1;
+        border-right: none;
+        border-bottom: 1px solid var(--light);
+      }
+      .work-card { padding: 1.5rem; }
+      /* Unified thumb & text on mobile */
+      .work-card-thumb,
+      .card-a .work-card-thumb,
+      .card-b .work-card-thumb { aspect-ratio: 16/9; }
+      .work-title,
+      .card-a .work-title { font-size: 1.1rem; }
+ 
+      #contact { grid-template-columns: 1fr; }
+      .contact-left { border-right: none; border-bottom: 1px solid var(--light); padding: 4rem 1.5rem; }
+      .contact-right { padding: 4rem 1.5rem; }
+ 
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.4rem; text-align: center; }
+ 
+      /* Modal mobile */
+      .modal-inner { grid-template-columns: 1fr; overflow-y: auto; }
+      .modal-gallery { min-height: 55vw; max-height: 60vw; }
+      .modal-info { padding: 2rem 1.5rem; }
+      .modal-close { margin-bottom: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cur" id="cur-dot"></div>
+  <div class="cur" id="cur-ring"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo"></a>
+    <ul class="nav-links">
+      <li><a href="#about">About me</a></li>
+      <li><a href="#work">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">陳怡岑 · yi cen chen</div>
+      <h1 class="hero-h1">
+        <img src="https://lh3.googleusercontent.com/d/1rXUH0llE4AVd8D7S63FyWnNnQDapdqmK=s2000
+" style="width:100%;height:100%;object-fit:cover;" />
+      </h1>
+      <div class="hero-cta-row">
+        <a href="#work" class="btn-outline">
+          查看作品
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
+        </a>
+      </div>
+      <div class="scroll-label">Scroll</div>
+    </div>
+    <div class="hero-right">
+      
+      <p class="hero-desc">
+        將生活觀察轉化為具有溫度的視覺體驗。
+      </p>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item">experiential design</span>
+      <span class="ticker-item">community management</span>
+      <span class="ticker-item">visual communication design</span>
+      <span class="ticker-item">UI / Web Visuals</span>
+      <span class="ticker-item">Information integration</span>
+      <span class="ticker-item">planning ideas</span>
+      <span class="ticker-item">video clip</span>
+      <span class="ticker-item">experiential design</span>
+      <span class="ticker-item">community management</span>
+      <span class="ticker-item">visual communication design</span>
+      <span class="ticker-item">UI / Web Visuals</span>
+      <span class="ticker-item">Information integration</span>
+      <span class="ticker-item">planning ideas</span>
+      <span class="ticker-item">video clip</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-left">
+      <div class="section-num reveal">01 — About me</div>
+      <h2 class="section-heading reveal">Me & Design</h2>
+      <div class="about-body reveal">
+        <p>喜歡將生活觀察轉化為視覺與互動體驗。
+專注於品牌、插畫與數位設計。</p>
+        <p>我就讀於台中科技大學商業設計系，對設計與視覺創作充滿熱情，<strong>擅長將創意與實務結合，透過設計傳達想法與解決問題。</strong></p>
+        <p><strong>個性成熟穩重、做事務實細心，重視細節與執行效率</strong>，面對突發狀況時能快速釐清問題並提出適當的解決方式，同時具備良好的時間管理能力，能在期限內穩定完成高品質成果。</p>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="section-num reveal">What I do</div>
+      <ul class="capability-list reveal">
+        <li>
+          <span class="cap-name">企劃發想</span>
+          <span class="cap-tag">planning ideas</span>
+        </li>
+        <li>
+          <span class="cap-name">UI / 網頁視覺</span>
+          <span class="cap-tag">UI / Web Visuals</span>
+        </li>
+        <li>
+          <span class="cap-name">體驗式設計</span>
+          <span class="cap-tag">experiential design</span>
+        </li>
+        <li>
+          <span class="cap-name">社群經營</span>
+          <span class="cap-tag">community management</span>
+        </li>
+        <li>
+          <span class="cap-name">資訊整合</span>
+          <span class="cap-tag">Information integration</span>
+        </li>
+        <li>
+          <span class="cap-name">視覺傳達設計</span>
+          <span class="cap-tag">visual communication design</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="work-header">
+      <div>
+        <div class="section-num reveal">02 — Portfolio</div>
+      </div>
+      <a href="#contact" class="btn-outline reveal">洽談合作</a>
+    </div>
+    <div class="work-grid">
+      <!-- A -->
+      <button class="work-card card-a reveal" data-project="0" aria-label="開啟專題製作詳細介紹">
+        <div class="work-card-thumb">
+          <img src="https://lh3.googleusercontent.com/d/1gCl5T23FfZT4rm9eW8FH55P3Xb6FyHQo=s2000
+" style="width:100%;height:100%;object-fit:cover;" />
+        </div>
+        <div class="work-meta">
+          <div>
+            <div class="work-title">互動網頁設計</div>
+            <div class="work-cat">UX/UI · Design System</div>
+            <div class="work-year">2026</div>
+          </div>
+          <div class="work-arrow">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7h10M7 2l5 5-5 5"/></svg>
+          </div>
+        </div>
+      </a>
+      <!-- B -->
+      <button class="work-card card-b reveal" data-project="1" aria-label="開啟實習經驗詳細介紹">
+        <div class="work-card-thumb">
+          <img src="https://lh3.googleusercontent.com/d/1pPAAXelsl4JEY59ZL7uwLjWdHvfpoTwf=s2000
+" style="width:100%;height:100%;object-fit:cover;" />
+        
+         
+        </div>
+        <div class="work-meta">
+          <div>
+            <div class="work-title">企劃發想、視覺風格設計</div>
+            <div class="work-cat">planning ·design</div>
+            <div class="work-year">2025</div>
+          </div>
+          <div class="work-arrow">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7h10M7 2l5 5-5 5"/></svg>
+          </div>
+        </div>
+      </a>
+      <!-- C -->
+      <button class="work-card card-c reveal" data-project="2" aria-label="開啟網頁設計詳細介紹">
+        <div class="work-card-thumb">
+          <img src="https://lh3.googleusercontent.com/d/1I2DVKGr0WDb4LaFy4Wm9e4WyEICyKYpW=s2000
+" style="width:100%;height:100%;object-fit:cover;" />
+        
+        
+        </div>
+        <div class="work-meta">
+          <div>
+            <div class="work-title">包裝、視覺設計</div>
+            <div class="work-cat">Packaging and visual design</div>
+            <div class="work-year">2024</div>
+          </div>
+          <div class="work-arrow">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7h10M7 2l5 5-5 5"/></svg>
+          </div>
+        </div>
+      </a>
+      <!-- D -->
+      <button class="work-card card-d reveal" data-project="3" aria-label="開啟影片製作詳細介紹">
+        <div class="work-card-thumb">
+          <img src="https://lh3.googleusercontent.com/d/1KDr1tvwzE2DaQ-39qw6eNZeg1DTBPXmJ=s2000
+" style="width:100%;height:100%;object-fit:cover;" />
+         
+        </div>
+        <div class="work-meta">
+          <div>
+            <div class="work-title">影片編輯</div>
+            <div class="work-cat">Video · Editing</div>
+            <div class="work-year">2023</div>
+          </div>
+          <div class="work-arrow">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7h10M7 2l5 5-5 5"/></svg>
+          </div>
+        </div>
+      </a>
+      <!-- E -->
+      <button class="work-card card-e reveal" data-project="4" aria-label="開啟視覺設計詳細介紹">
+        <div class="work-card-thumb">
+          <img src="https://lh3.googleusercontent.com/d/1I2DVKGr0WDb4LaFy4Wm9e4WyEICyKYpW=s2000
+" style="width:100%;height:100%;object-fit:cover;" />
+        
+        </div>
+        <div class="work-meta">
+          <div>
+            <div class="work-title">插畫設計</div>
+            <div class="work-cat">illustration design</div>
+            <div class="work-year">2022-2026</div>
+          </div>
+          <div class="work-arrow">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7h10M7 2l5 5-5 5"/></svg>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-left">
+      <div>
+        <div class="section-num reveal">03 — Contact</div>
+        
+        </h2>
+        <img 
+  src="https://lh3.googleusercontent.com/d/1eNmZeC_bDcH60_o5yERGjbC7G_zHI-eT=s2000" 
+  alt="個人照片"
+  style="width:160px; height:160px; object-fit:cover; border-radius:50%; margin-bottom:2rem;"
+/>
+        <p class="contact-sub reveal">
+          歡迎合作、交流或一起聊聊有趣的設計！
+        </p>
+      </div>
+      <a href="mailto:yyi.921114@gmail.com" class="email-link reveal">
+        yyi.921114@gmail.com
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M8 2l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="contact-right">
+      <div class="section-num reveal" style="margin-bottom:2rem">聯絡資訊、社群</div>
+      <a href="https://line.me/ti/p/-itJy-VIaa " class="social-row reveal" target="_blank" rel="noopener noreferrer">
+  <div>
+          <div class="social-name">line</div>
+          <div class="social-handle">nancy090933661</div>
+        </div>
+        <span class="social-arr"></span>
+      </a>
+     <a href="https://www.instagram.com/letsdog._/" class="social-row reveal" target="_blank" rel="noopener noreferrer">
+  <div>
+          <div class="social-name">Instagram</div>
+          <div class="social-handle">@letsdog._</div>
+        </div>
+        <span class="social-arr"></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Ｘ＿Ｘ</p>
+    <p>陳怡岑 · Designer · Taiwan</p>
+  </footer>
+
+  <!-- ════════════ MODAL ════════════ -->
+  <div id="modal-overlay" role="dialog" aria-modal="true" aria-label="專案詳細介紹">
+    <div class="modal-inner">
+      <!-- Left: gallery -->
+      <div class="modal-gallery">
+        <div class="modal-img-wrap" id="modal-img-wrap">
+          <div class="modal-img-placeholder" id="modal-img-placeholder">?</div>
+          <button class="img-nav-btn" id="img-prev" aria-label="上一張">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2L4 7l5 5"/></svg>
+    </button>
+    <button class="img-nav-btn" id="img-next" aria-label="下一張">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 2l5 5-5 5"/></svg>
+    </button>
+        </div>
+        <div class="modal-dots" id="modal-dots"></div>
+        <span id="img-counter" style="display:none"></span>
+      </div>
+      <!-- Right: info -->
+      <div class="modal-info">
+        <button class="modal-close" id="modal-close" aria-label="關閉">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2l10 10M12 2L2 12"/></svg>
+        </button>
+        <div class="modal-cat" id="modal-cat"></div>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <div class="modal-divider"></div>
+        <div class="modal-desc" id="modal-desc"></div>
+        <div class="modal-tags" id="modal-tags"></div>
+        <div class="modal-meta" id="modal-meta"></div>
+      </div>
+    </div>
+  </div>
+ 
+  <script>
+    /* ── 專案資料：在這裡填寫您的內容 ── */
+    const projects = [
+      {
+        title: '縱貫鐵道旅行案內',
+        cat: 'UX/UI · Design System',
+        year: '2026',
+        role: '網頁互動設計 · UI / UX 設計',
+        tool: 'HTML / CSS / JavaScript · Claude',
+        /* 圖片陣列：填入路徑，沒有圖片就留空陣列 [] */
+        images: ['https://lh3.googleusercontent.com/d/1gCl5T23FfZT4rm9eW8FH55P3Xb6FyHQo=s2000', 'https://lh3.googleusercontent.com/d/1pm_EckiE-Sy6npIkR6n0VbiKPc2Gi8ES=s2000','https://lh3.googleusercontent.com/d/1KZXgVPlR-_M_nGkGrmCPO9O50DzMT7sY=s2000','https://lh3.googleusercontent.com/d/1uLvVBFl9wroSFeKLZ3hMP6cqPbKd7r9Y=s2000','https://lh3.googleusercontent.com/d/1AqC5WXorB1EKFu5J1ej3xP-8JSwMAeBB=s2000'],
+        
+        desc: `
+          <p>本作品以鐵道旅遊為主題，提出一套以<strong>「選擇便當菜色」</strong>作為旅程起點的互動體驗機制。透過測驗轉譯與影像隨機剪輯系統，生成個人化的旅行目的地與觀光影片，使觀者從自身決策出發，<strong>重新體驗旅遊的開始方式。</strong></p>
+          <p>在整體設計中，視覺傳達作為轉譯與引導的核心媒介，以鐵道便當作為選擇介面，結合動態影像與互動流程，建構旅程生成的節奏與沉浸感。旅程開始後，透過車票式三折頁引導在地探索，並結合即可拍記錄旅途中個人的觀看視角；最終再以膠卷沖洗與照片輸出的方式，將旅行轉化為可被保存與回望的影像記憶，<strong>串連「選擇、體驗、記錄」三個旅程階段，形塑完整的互動式旅遊體驗。</strong></p>
+          <p>在本專題中，<strong>我主要負責網頁互動體驗設計與介面流程規劃</strong>，包含鐵道便當選擇系統、旅行人格分析與收據式結果畫面設計。觀者需先選擇偏好的便當菜色，系統再透過大五人格心理學推測其旅行人格，並依據人格結果生成對應的旅遊影片與旅程資訊，讓使用者在互動過程中建立更具個人化的旅遊體驗。</p>
+        `,
+        tags: ['鐵道旅遊', '互動設計','旅遊體驗', '人格測驗'],
+      },
+      {
+        title: '澗仔歷險記',
+        cat: 'Planning · Design',
+        year: '2025',
+        role: '企劃設計實習生',
+        tool: 'Illustrator · Photoshop · Indesign',
+        images: ['https://lh3.googleusercontent.com/d/1pPAAXelsl4JEY59ZL7uwLjWdHvfpoTwf=s2000', 'https://lh3.googleusercontent.com/d/1TjkDSNbL7SsVvBpLFkC_lxV7K0yaOXbx=s2000','https://lh3.googleusercontent.com/d/1NgJ5rcj2-GprmRIcOdN9TnOybrcUa8Tc=s2000','https://lh3.googleusercontent.com/d/16SoVLyaw03tDIc6frLncZVi2tDaU7sWY=s2000','https://lh3.googleusercontent.com/d/1ixcCdJcbF_ijswvFPUGK98qVdaQk4Uag=s2000','https://lh3.googleusercontent.com/d/10Sdw6cuQip9NvQNwNJ9cNEgqAVopiR9X=s2000'],
+        desc: `
+          <p><strong>《澗仔歷險記》是一項結合兒童互動體驗與中壢街區文化探索的故事企劃</strong>，以角色「澗仔」作為主角，帶領觀者展開一場充滿冒險感的探索旅程。整體內容以遊戲化與互動敘事作為核心，透過不同路線與任務設計，引導兒童在參與過程中認識中壢在地文化與歷史故事。</p>
+          <p>企劃共分為兩條獨立路線，包含甜點、歷史等主題，每條路線皆擁有專屬故事情節與視覺世界觀，讓觀者能以探索與選擇的方式進入不同情境，提升互動性與沉浸感。<strong>整體設計結合角色設定、插畫視覺、互動遊戲與活動體驗，透過故事轉譯文化內容，讓知識學習以更輕鬆且具趣味性的方式呈現。</strong></p>
+          
+        `,
+        tags: ['互動設計', '兒童體驗', '故事企劃', '文化轉譯'],
+      },
+      {
+        title: '花談',
+        cat: 'Visual Design · Brand · Print',
+        year: '2024',
+        role: '包裝結構與版面設計',
+        tool: 'Illustrator · Photoshop · InDesign',
+        images: ['https://lh3.googleusercontent.com/d/1CpiNhz7yW7vxEu_0Rs31T9KsnuX7KoiD=s2000','https://lh3.googleusercontent.com/d/1I2DVKGr0WDb4LaFy4Wm9e4WyEICyKYpW=s2000'],
+        desc: `
+          <p>《花談 WHAT TIME》為一項結合品牌識別與包裝設計的花草茶品牌企劃，以「花談」與英文「What Time」的諧音作為品牌核心概念，傳達花草茶能陪伴人們在任何時間放慢步調、享受片刻療癒的意象。<strong>整體品牌希望透過花草與時間之間的連結，提醒現代人在忙碌生活中停下腳步，重新感受生活中的平靜與儀式感。</strong></p>
+          <p>視覺風格以復古插畫與柔和色調作為主要設計語言，結合女性人物與花卉元素，塑造優雅且溫柔的品牌形象，並透過不同花草對應不同情境與情緒，使產品除了飲品本身，也成為一種情感陪伴與生活體驗。包裝結構則採用可抽取式茶包盒設計，提升使用便利性，同時兼具收藏與日常擺設功能，使產品更貼近日常生活。</p>
+          <p>整體企劃透過品牌命名、包裝視覺與產品體驗的整合，建立具有故事感與情緒氛圍的品牌識別，<strong>讓花草茶不只是飲品，更成為陪伴生活節奏的一部分。</strong></p>
+        `,
+        tags: ['品牌設計', '包裝設計', '花草茶', '復古風格', '療癒系品牌'],
+      },
+      {
+        title: '解藥籤文化推廣',
+        cat: 'Video · Editing',
+        year: '2023',
+        role: '影片剪輯與動態節奏設計',
+        tool: '剪映',
+        images: ['https://lh3.googleusercontent.com/d/1KDr1tvwzE2DaQ-39qw6eNZeg1DTBPXmJ=s2000','https://lh3.googleusercontent.com/d/11x8TldaJRO5-L-jtNI5W_XODiMYRAf2c=s2000'],
+        desc: `
+          <p><strong>現代了解的人大大減少，此技藝也逐漸失傳與現今大多人西式醫療方式選擇不同，為傳統中藥文化，並且富含傳統文化。</strong>傳統解藥籤具有特色且豐富的文化，不僅僅是對症狀準備藥帖，也包括日常保健相關藥材近年進行創新改變，讓更多民眾接觸傳統療方，具備獨特文化意義。</p>
+          <p>為了讓逐漸被遺忘的「解藥籤」傳統文化被更多現代人認識，<strong>我們透過電子書與影片的方式，將這項中藥療法與日常保健觀念重新包裝</strong>，結合插畫與現代化排版，讓內容更易於理解與接受。影片由我剪輯，書籍則與組員共同完成設計與插圖，期望用簡單、親切的視覺語言，傳遞解藥籤不僅是治療方式，更是蘊含豐富文化意義的生活智慧，讓傳統文化以創新的形式持續被看見與傳承。</p>
+        `,
+        tags: ['傳統文化', '文化保存','影片剪輯', '電子書'],
+      },
+      {
+        title: '視覺設計',
+        cat: 'Visual Design · Brand · Print',
+        year: '2023',
+        role: '視覺設計師',
+        tool: 'Illustrator · Photoshop · InDesign',
+        images: [],
+        desc: `
+          <p>涵蓋多個品牌的<strong>視覺識別系統</strong>建立，包含標誌設計、色彩規範、
+          字型規範與應用規則，形成完整的品牌手冊。</p>
+          <p>同時負責各類印刷品設計，包含名片、海報、DM、包裝等，
+          確保品牌在不同媒介上的視覺一致性。</p>
+          <p>設計風格融合<strong>現代感與品牌個性</strong>，協助客戶建立鮮明的市場形象。</p>
+        `,
+        tags: ['Brand Identity', 'Logo Design', 'Print', 'Packaging', 'Style Guide'],
+      },
+    ];
+ 
+    /* ── Modal logic ── */
+    const overlay = document.getElementById('modal-overlay');
+    const modalTitle = document.getElementById('modal-title');
+    const modalCat = document.getElementById('modal-cat');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalTags = document.getElementById('modal-tags');
+    const modalMeta = document.getElementById('modal-meta');
+    const imgWrap = document.getElementById('modal-img-wrap');
+    const dotsWrap = document.getElementById('modal-dots');
+    let currentImgs = [], currentImgIdx = 0, currentProjectIdx = 0;
+ 
+    /* 渲染圖片 + dots */
+    function renderImage() {
+      /* 清除圖片（保留隱藏按鈕） */
+      imgWrap.querySelectorAll('img, .modal-img-placeholder').forEach(el => el.remove());
+ 
+      if (currentImgs.length > 0) {
+        const img = document.createElement('img');
+        img.src = currentImgs[currentImgIdx];
+        img.alt = '';
+        img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+        imgWrap.insertBefore(img, imgWrap.firstChild);
+      } else {
+        const ph = document.createElement('div');
+        ph.className = 'modal-img-placeholder';
+        ph.textContent = projects[currentProjectIdx]?.placeholderChar || '?';
+        imgWrap.insertBefore(ph, imgWrap.firstChild);
+      }
+ 
+    /* dots */
+      dotsWrap.innerHTML = '';
+      if (currentImgs.length > 1) {
+        currentImgs.forEach((_, i) => {
+          const dot = document.createElement('button');
+          dot.className = 'modal-dot' + (i === currentImgIdx ? ' active' : '');
+          dot.setAttribute('aria-label', `第 ${i+1} 張`);
+          dot.addEventListener('click', () => { currentImgIdx = i; renderImage(); });
+          dotsWrap.appendChild(dot);
+        });
+      }
+    }
+ 
+    /* 滑動手勢 */
+    let touchStartX = 0;
+    imgWrap.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    imgWrap.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) < 40 || currentImgs.length < 2) return;
+      currentImgIdx = dx < 0
+        ? (currentImgIdx + 1) % currentImgs.length
+        : (currentImgIdx - 1 + currentImgs.length) % currentImgs.length;
+      renderImage();
+    });
+    /* 桌機點左右半邊切換 */
+    imgWrap.addEventListener('click', e => {
+      if (currentImgs.length < 2) return;
+      const half = imgWrap.getBoundingClientRect().width / 2;
+      currentImgIdx = (e.offsetX < half)
+        ? (currentImgIdx - 1 + currentImgs.length) % currentImgs.length
+        : (currentImgIdx + 1) % currentImgs.length;
+      renderImage();
+    });
+ 
+    function openModal(idx) {
+      currentProjectIdx = idx;
+      const p = projects[idx];
+      modalTitle.textContent = p.title.trim();
+      modalCat.textContent = p.cat.trim();
+      modalDesc.innerHTML = p.desc.trim();
+      modalTags.innerHTML = p.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+      modalMeta.innerHTML = `
+        <div class="modal-meta-row"><span class="modal-meta-label">年份</span><span class="modal-meta-val">${p.year}</span></div>
+        <div class="modal-meta-row"><span class="modal-meta-label">角色</span><span class="modal-meta-val">${p.role}</span></div>
+        <div class="modal-meta-row"><span class="modal-meta-label">工具</span><span class="modal-meta-val">${p.tool}</span></div>
+      `;
+      currentImgs = p.images || [];
+      currentImgIdx = 0;
+      renderImage();
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+ 
+    function closeModal() {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+ 
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', e => {
+      if (!overlay.classList.contains('open')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowRight' && currentImgs.length > 1) { currentImgIdx = (currentImgIdx+1)%currentImgs.length; renderImage(); }
+      if (e.key === 'ArrowLeft'  && currentImgs.length > 1) { currentImgIdx = (currentImgIdx-1+currentImgs.length)%currentImgs.length; renderImage(); }
+    });
+ 
+    /* 隱藏按鈕的事件還是要掛（JS 依賴 id） */
+    document.getElementById('img-prev').addEventListener('click', () => {
+      if (currentImgs.length < 2) return;
+      currentImgIdx = (currentImgIdx - 1 + currentImgs.length) % currentImgs.length;
+      renderImage();
+    });
+    document.getElementById('img-next').addEventListener('click', () => {
+      if (currentImgs.length < 2) return;
+      currentImgIdx = (currentImgIdx + 1) % currentImgs.length;
+      renderImage();
+    });
+ 
+    document.querySelectorAll('.work-card[data-project]').forEach(card => {
+      card.addEventListener('click', () => openModal(Number(card.dataset.project)));
+    });
+ 
+    /* ── Cursor ── */
+    const dot = document.getElementById('cur-dot');
+    const ring = document.getElementById('cur-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    });
+    (function loop() {
+      rx += (mx - rx) * 0.1; ry += (my - ry) * 0.1;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(loop);
+    })();
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+    });
+ 
+    /* ── Scroll reveal ── */
+    const io = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('in'), i * 60); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
