@@ -17,6 +17,7 @@
   <title>Ｘ＿Ｘ — Designer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -248,6 +249,7 @@
       text-decoration: none;
       color: var(--ink);
       transition: background .3s;
+      text-align: left;
     }
     .work-card:hover { background: var(--off); }
     .work-card-thumb {
@@ -577,36 +579,28 @@
         <p>喜歡將生活觀察轉化為視覺與互動體驗。
 專注於品牌、插畫與數位設計。</p>
         <p>我就讀於台中科技大學商業設計系，對設計與視覺創作充滿熱情，<strong>擅長將創意與實務結合，透過設計傳達想法與解決問題。</strong></p>
-        <p><strong>個性成熟穩重、做事務實細心，重視細節與執行效率</strong>，面對突發狀況時能快速釐清問題並提出適當的解決方式，同時具備良好的時間管理能力，能在期限內穩定完成高品質成果。</p>
       </div>
     </div>
     <div class="about-right">
       <div class="section-num reveal">What I do</div>
       <ul class="capability-list reveal">
         <li>
-          <span class="cap-name">企劃發想</span>
-          <span class="cap-tag">planning ideas</span>
+          <span class="cap-name">UI Design</span>
+          <span class="cap-tag">基礎介面與使用流程</span>
         </li>
         <li>
-          <span class="cap-name">UI / 網頁視覺</span>
-          <span class="cap-tag">UI / Web Visuals</span>
+          <span class="cap-name">Illustration</span>
+          <span class="cap-tag">角色插畫、貼圖設計</span>
         </li>
         <li>
-          <span class="cap-name">體驗式設計</span>
-          <span class="cap-tag">experiential design</span>
+          <span class="cap-name">Video Editing</span>
+          <span class="cap-tag">Reels / Shorts 剪輯</span>
         </li>
         <li>
-          <span class="cap-name">社群經營</span>
-          <span class="cap-tag">community management</span>
+          <span class="cap-name">Social Design</span>
+          <span class="cap-tag">社群貼文、短影音視覺</span>
         </li>
-        <li>
-          <span class="cap-name">資訊整合</span>
-          <span class="cap-tag">Information integration</span>
-        </li>
-        <li>
-          <span class="cap-name">視覺傳達設計</span>
-          <span class="cap-tag">visual communication design</span>
-        </li>
+        
       </ul>
     </div>
   </section>
@@ -696,15 +690,15 @@
       <!-- E -->
       <button class="work-card card-e reveal" data-project="4" aria-label="開啟視覺設計詳細介紹">
         <div class="work-card-thumb">
-          <img src="https://lh3.googleusercontent.com/d/1I2DVKGr0WDb4LaFy4Wm9e4WyEICyKYpW=s2000
+          <img src="https://lh3.googleusercontent.com/d/1QkWM52c1lFLXrRPnW1QcjdDMOfzZnGP7=s2000
 " style="width:100%;height:100%;object-fit:cover;" />
         
         </div>
         <div class="work-meta">
           <div>
-            <div class="work-title">插畫設計</div>
-            <div class="work-cat">illustration design</div>
-            <div class="work-year">2022-2026</div>
+            <div class="work-title">社群經營</div>
+            <div class="work-cat">community management</div>
+            <div class="work-year">2025-2026</div>
           </div>
           <div class="work-arrow">
             <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7h10M7 2l5 5-5 5"/></svg>
@@ -767,6 +761,19 @@
       <div class="modal-gallery">
         <div class="modal-img-wrap" id="modal-img-wrap">
           <div class="modal-img-placeholder" id="modal-img-placeholder">?</div>
+          <a id="modal-video-link" href="#" target="_blank"
+   style="position:absolute;bottom:1rem;right:1rem;z-index:7;
+          display:none;align-items:center;gap:0.5rem;
+          background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.25);
+          color:#fff;font-size:0.72rem;letter-spacing:0.1em;
+          text-decoration:none;padding:0.5rem 1rem;text-transform:uppercase;">
+  ▶ 觀看影片
+</a>
+          
+          <!-- 箭頭移進來 -->
+  <button id="img-arrow-prev" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);z-index:6;width:40px;height:40px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.2);color:#fff;display:flex;align-items:center;justify-content:center;">←</button>
+  <button id="img-arrow-next" style="position:absolute;right:1rem;top:50%;transform:translateY(-50%);z-index:6;width:40px;height:40px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.2);color:#fff;display:flex;align-items:center;justify-content:center;">→</button>
+  
           <button class="img-nav-btn" id="img-prev" aria-label="上一張">
       <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2L4 7l5 5"/></svg>
     </button>
@@ -817,6 +824,7 @@
         year: '2025',
         role: '企劃設計實習生',
         tool: 'Illustrator · Photoshop · Indesign',
+        videoLink: 'https://youtube.com/shorts/K3x2_5iY0b8?feature=share', 
         images: ['https://lh3.googleusercontent.com/d/1pPAAXelsl4JEY59ZL7uwLjWdHvfpoTwf=s2000', 'https://lh3.googleusercontent.com/d/1TjkDSNbL7SsVvBpLFkC_lxV7K0yaOXbx=s2000','https://lh3.googleusercontent.com/d/1NgJ5rcj2-GprmRIcOdN9TnOybrcUa8Tc=s2000','https://lh3.googleusercontent.com/d/16SoVLyaw03tDIc6frLncZVi2tDaU7sWY=s2000','https://lh3.googleusercontent.com/d/1ixcCdJcbF_ijswvFPUGK98qVdaQk4Uag=s2000','https://lh3.googleusercontent.com/d/10Sdw6cuQip9NvQNwNJ9cNEgqAVopiR9X=s2000'],
         desc: `
           <p><strong>《澗仔歷險記》是一項結合兒童互動體驗與中壢街區文化探索的故事企劃</strong>，以角色「澗仔」作為主角，帶領觀者展開一場充滿冒險感的探索旅程。整體內容以遊戲化與互動敘事作為核心，透過不同路線與任務設計，引導兒童在參與過程中認識中壢在地文化與歷史故事。</p>
@@ -846,6 +854,7 @@
         role: '影片剪輯與動態節奏設計',
         tool: '剪映',
         images: ['https://lh3.googleusercontent.com/d/1KDr1tvwzE2DaQ-39qw6eNZeg1DTBPXmJ=s2000','https://lh3.googleusercontent.com/d/11x8TldaJRO5-L-jtNI5W_XODiMYRAf2c=s2000'],
+        videoLink: 'https://youtu.be/8T-yUId4G4A?si=Rp1G7BU5BUlj_BUA', 
         desc: `
           <p><strong>現代了解的人大大減少，此技藝也逐漸失傳與現今大多人西式醫療方式選擇不同，為傳統中藥文化，並且富含傳統文化。</strong>傳統解藥籤具有特色且豐富的文化，不僅僅是對症狀準備藥帖，也包括日常保健相關藥材近年進行創新改變，讓更多民眾接觸傳統療方，具備獨特文化意義。</p>
           <p>為了讓逐漸被遺忘的「解藥籤」傳統文化被更多現代人認識，<strong>我們透過電子書與影片的方式，將這項中藥療法與日常保健觀念重新包裝</strong>，結合插畫與現代化排版，讓內容更易於理解與接受。影片由我剪輯，書籍則與組員共同完成設計與插圖，期望用簡單、親切的視覺語言，傳遞解藥籤不僅是治療方式，更是蘊含豐富文化意義的生活智慧，讓傳統文化以創新的形式持續被看見與傳承。</p>
@@ -853,20 +862,19 @@
         tags: ['傳統文化', '文化保存','影片剪輯', '電子書'],
       },
       {
-        title: '視覺設計',
-        cat: 'Visual Design · Brand · Print',
-        year: '2023',
-        role: '視覺設計師',
-        tool: 'Illustrator · Photoshop · InDesign',
-        images: [],
+        title: '勒織狗 @letsgog._',
+        cat: 'community management',
+        year: '2025-2026',
+        role: '社群品牌經營與內容規劃',
+        tool: 'Illustrator · Photoshop · Procreate',
+        videoLink: 'https://www.instagram.com/letsdog._/', 
+        images: ['https://lh3.googleusercontent.com/d/1QkWM52c1lFLXrRPnW1QcjdDMOfzZnGP7=s2000','https://lh3.googleusercontent.com/d/1089v9PXhckoHNgUVI5vHDRdGMJ3Nj48C=s2000'],
         desc: `
-          <p>涵蓋多個品牌的<strong>視覺識別系統</strong>建立，包含標誌設計、色彩規範、
-          字型規範與應用規則，形成完整的品牌手冊。</p>
-          <p>同時負責各類印刷品設計，包含名片、海報、DM、包裝等，
-          確保品牌在不同媒介上的視覺一致性。</p>
-          <p>設計風格融合<strong>現代感與品牌個性</strong>，協助客戶建立鮮明的市場形象。</p>
+          <p><strong>「勒織狗 Let’s Dog」是一個以手作編織與療癒日常為核心的創作社群品牌，透過毛線作品、織物設計與生活紀錄，分享手作帶來的溫度與陪伴感。</strong>品牌名稱以「Let’s Go」作為延伸概念，希望傳遞輕鬆、溫暖且貼近生活的創作氛圍，讓編織不只是手作興趣，更成為療癒情緒與慢下生活步調的一種方式。</p>
+          <p>整體視覺以可愛風格與柔和色彩為主，結合角色感與日常元素，建立具有親和力的品牌形象。<strong>內容除了分享作品成品外，也記錄創作過程、靈感來源與手作日常</strong>，透過社群經營拉近與觀眾之間的距離，讓更多人感受到手作創作中的溫暖與生活感。</p>
+          <p>除了品牌視覺與內容經營外，也持續透過短影音與社群互動提升帳號曝光與觸及，目前帳號單支影片最高瀏覽量已接近 30 萬次，累積一定的社群擴散與內容經營經驗。<strong>希望透過編織創作與視覺風格的整合，建立具有個人特色的療癒系品牌，傳遞「慢慢做、慢慢生活」的生活態度。</strong></p>
         `,
-        tags: ['Brand Identity', 'Logo Design', 'Print', 'Packaging', 'Style Guide'],
+        tags: ['手作編織', '社群經營', '插畫設計', '文創品牌'],
       },
     ];
  
@@ -950,6 +958,14 @@
       renderImage();
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
+      
+      const videoBtn = document.getElementById('modal-video-link');
+if (p.videoLink) {
+  videoBtn.href = p.videoLink;
+  videoBtn.style.display = 'flex';
+} else {
+  videoBtn.style.display = 'none';
+}
     }
  
     function closeModal() {
